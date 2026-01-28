@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<h2>Progreso en tiempo real</h2>
+<div class="grid">
+<div>
+<div class="kpi" id="visitas">0</div>
+<div class="small">Visitas</div>
+</div>
+<div>
+<div class="kpi" id="aportantes">0</div>
+<div class="small">Aportantes</div>
+</div>
+<div>
+<div class="kpi">$<span id="recaudado">0</span></div>
+<div class="small">Recaudado (USD)</div>
+</div>
+</div>
+<p class="small">*Contadores demo (sin backend). Se conectan luego a on‑chain / analítica.</p>
+</div>
+</section>
+
+
+<section id="aportar" class="card">
+<h2>Cómo aportar</h2>
+<ol class="small">
+<li>Compra cripto en Binance (u otro exchange).</li>
+<li>Envía a la billetera pública del proyecto.</li>
+<li>Registra tu seudónimo y monto para aparecer en el mural.</li>
+</ol>
+<div class="cta">
+<a class="btn" href="https://www.binance.com/" target="_blank" rel="noreferrer">Ir a Binance</a>
+<span class="small">Billetera pública: <strong>PEGAR_DIRECCIÓN_AQUÍ</strong></span>
+</div>
+</section>
+
+
+<section class="card">
+<h2>Mural de aportes (seudónimos)</h2>
+<div class="list" id="mural"></div>
+<div class="cta">
+<button class="btn" onclick="addMock()">Agregar demo</button>
+<span class="small">Luego se reemplaza por formulario + verificación on‑chain.</span>
+</div>
+</section>
+
+
+<section id="transparencia" class="card">
+<h2>Transparencia y reglas</h2>
+<ul class="small">
+<li>Billetera pública visible.</li>
+<li>Uso de fondos publicado por hitos.</li>
+<li>Sin promesas de rentabilidad.</li>
+<li>Evolución del sitio según hitos alcanzados.</li>
+</ul>
+</section>
+
+
+<footer class="small">© Portal Seed — Este sitio es un experimento abierto. No es asesoría financiera.</footer>
+</div>
+
+
+<script>
+// Demo sin backend: contadores locales
+const s = JSON.parse(localStorage.getItem('portal_seed')||'{}');
+s.visitas = (s.visitas||0)+1; s.aportantes = s.aportantes||0; s.recaudado = s.recaudado||0; s.mural = s.mural||[];
+localStorage.setItem('portal_seed', JSON.stringify(s));
+visitas.textContent = s.visitas; aportantes.textContent = s.aportantes; recaudado.textContent = s.recaudado;
+const mural = document.getElementById('mural');
+function render(){ mural.innerHTML = s.mural.map(r=>`<div class="row"><span>@${r.nick}</span><span>$${r.usd}</span></div>`).join('') }
+function addMock(){ const n = 'seed'+Math.floor(Math.random()*999); const u = Math.floor(Math.random()*100)+5; s.mural.unshift({nick:n,usd:u}); s.aportantes++; s.recaudado+=u; localStorage.setItem('portal_seed', JSON.stringify(s)); aportantes.textContent=s.aportantes; recaudado.textContent=s.recaudado; render(); }
+render();
+</script>
+</body>
+</html>
